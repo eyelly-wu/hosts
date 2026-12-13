@@ -2,21 +2,19 @@ name: auto generate hosts file
 
 on:
   push:
-    branches: ["main"]
+    branches: ['main']
   schedule:
-    - cron: "0 0 * * *"
+    - cron: '0 0 * * *'
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-        with:
-         version: 12.26.0
 
       - name: install dependence
-        run: npm i -g pnpm && pnpm i --no-frozen-lockfile --ignore-scripts 
-        
+        run: npm i -g pnpm@12.26.0 && pnpm i --no-frozen-lockfile --ignore-scripts --trust-lockfile
+
       - name: generate by hosts-generator
         run: npm run g
 
