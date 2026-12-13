@@ -11,10 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+        with:
+         version: 12.26.0
 
       - name: install dependence
-        run: npm i -g pnpm && pnpm i --no-frozen-lockfile --ignore-scripts --no-block-exotic-subdeps
-
+        run: npm i -g pnpm && pnpm i --no-frozen-lockfile --ignore-scripts 
+        
       - name: generate by hosts-generator
         run: npm run g
 
